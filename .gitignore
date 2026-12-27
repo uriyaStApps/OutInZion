@@ -14,6 +14,14 @@
 !/img/
 !/data/
 !/video/
+!/pages.css
+!/sitemap.xml
+!/indexnow-*.txt
+!/google*.html
+!/he/
+!/en/
+!/ru/
+!/ar/
 /data/carts.json
 /data/trips.json
 /data/trails.geojson
