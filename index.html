@@ -1,0 +1,56 @@
+<!doctype html>
+<html class="l-film" lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Out In Zion | טיולים בישראל</title>
+<meta name="description" content="מפת הטיולים של ישראל: שבילים, מעיינות, מפלים, תצפיות ועגלות קפה.">
+<meta name="theme-color" content="#1B1C17">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('oizLang')}catch(e){}var a=['he','en','ru','ar'],l=a.indexOf(q)>-1?q:a.indexOf(s)>-1?s:'he',H=document.documentElement;H.lang=l;H.dir=l==='he'||l==='ar'?'rtl':'ltr';var m;try{m=localStorage.getItem('oizMotion')}catch(e){}H.dataset.motion=m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on')})()</script>
+<link rel="preload" href="fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg?v=2">
+<link rel="stylesheet" href="styles.css?v=66">
+<link rel="stylesheet" href="sides.css?v=66">
+</head>
+<body>
+<a class="skip" href="#q" data-t="skip"></a>
+<main>
+  <div id="land"><section id="map" data-ta="map"></section></div>
+<svg id="edge" aria-hidden="true"><path/><path/></svg>
+<div id="stage">
+<video id="film" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"><source media="(max-aspect-ratio:1/1)" src="video/open-m.mp4" type="video/mp4"><source src="video/open-d.mp4" type="video/mp4"></video>
+<script>(function(v){v.poster=matchMedia('(max-aspect-ratio:1/1)').matches?'img/open-m.webp':innerWidth*devicePixelRatio>2000?'img/open-3840.webp':'img/open-1920.webp';if(document.documentElement.dataset.motion==='off'){v.removeAttribute('autoplay');v.autoplay=false;v.preload='none'}})(document.getElementById('film'))</script>
+<div id="stills" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+  <p class="ask" id="ask" data-t="h1"></p>
+  <div id="feat"></div>
+</div>
+<div id="index">
+  <header class="head">
+    <a class="mark" href="./"><span lang="en" dir="ltr">Out In Zion</span></a>
+    <h1 data-t="tag"></h1>
+  </header>
+  <div class="find" role="search">
+    <label class="sr" for="q" data-t="search"></label>
+    <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <ul id="hits" tabindex="-1" role="listbox" data-ta="results" hidden></ul>
+  </div>
+  <div class="chips" id="chips" role="group" data-ta="show"></div>
+  <footer class="bar"><label class="sr" for="lang" data-t="language"></label><select id="lang"><option value="he">עברית</option><option value="en">English</option><option value="ru">Русский</option><option value="ar">العربية</option></select><button type="button" id="motion"></button><button type="button" id="about" data-t="sources"></button><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" dir="ltr">© OpenStreetMap</a></footer>
+</div>
+  <div class="ctl">
+    <button type="button" id="zin" data-ta="zin">+</button><button type="button" id="zout" data-ta="zout">−</button>
+    <button type="button" id="all" data-t="whole"></button><button type="button" id="sat" aria-pressed="false" data-t="satellite"></button><button type="button" id="me" data-t="near_me"></button>
+  </div>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <aside id="card" data-ta="place" hidden></aside>
+</main>
+<dialog id="info"></dialog>
+<dialog id="big"></dialog>
+<script src="config.js"></script>
+<script src="i18n.js?v=66"></script>
+<script src="search.js?v=66"></script>
+<script src="app.js?v=66"></script>
+</body>
+</html>
