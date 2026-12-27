@@ -4,6 +4,9 @@
 !/.nojekyll
 !/index.html
 !/app.js
+!/gate.js
+!/gate.css
+!/vendor/
 !/config.js
 !/i18n.js
 !/search.js
