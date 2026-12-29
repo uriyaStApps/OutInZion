@@ -68,11 +68,11 @@ body .head{border-bottom:0!important}body .find input{border-bottom:1px solid rg
 @media(max-width:760px){body::after{height:138px}}
 /* one unit for the whole index, tied to the height of the window: the proportions stay the same on every screen */
 @media(min-width:1101px){
-:root{--u:clamp(.62px,.1111vh,1.2px)}
+:root{--u:clamp(.6px,.1042vh,1.2px)}
 #index .head{padding-top:calc(34*var(--u))!important}#index .mark{font-size:calc(56*var(--u))!important}#index .head h1{font-size:max(15px,calc(20*var(--u)))!important;margin-top:calc(9*var(--u))}
 #index .find{margin-top:calc(22*var(--u))!important}#index .find input{height:auto;min-height:0;padding-block:calc(8*var(--u));font-size:max(16px,calc(21*var(--u)))}
 #index .chips{margin-top:calc(20*var(--u))!important;margin-bottom:max(44px,calc(58*var(--u)))!important}
-html[lang] #index [data-g],html[lang] #index [data-g]:hover,html[lang] #index [data-g][aria-pressed=true]{min-height:calc(55*var(--u))!important;font-size:max(18px,calc(27*var(--u)))}
+html[lang] #index [data-g],html[lang] #index [data-g]:hover,html[lang] #index [data-g][aria-pressed=true]{min-height:calc(51*var(--u))!important;font-size:max(18px,calc(27*var(--u)))}
 html[lang]:not([lang=he]) #index [data-g],html[lang]:not([lang=he]) #index [data-g]:hover,html[lang]:not([lang=he]) #index [data-g][aria-pressed=true]{font-size:max(17px,calc(24*var(--u)))}
 #index [data-g] .blz{height:calc(35*var(--u))!important}#index [data-g] .blz svg{width:max(14px,calc(19*var(--u)));height:max(14px,calc(19*var(--u)))}#index [data-g] small{margin-top:calc(11*var(--u))}
 #index .lv,#index .lv[aria-pressed=true]{min-height:max(26px,calc(32*var(--u)))!important;font-size:max(15px,calc(18*var(--u)))}#index .lvs,html[dir] #index .lvs{margin-bottom:calc(4*var(--u))!important}
@@ -82,7 +82,7 @@ html[lang]:not([lang=he]) #index [data-g],html[lang]:not([lang=he]) #index [data
 }
 .act{column-gap:20px}
 #all{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap}#all svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:1101px){:root{--u:clamp(.62px,.1111vh,1.5px)}#index .find::after{top:0;bottom:0;margin:auto}.l-film .ctl,html[dir=ltr].l-film .ctl{width:360px;gap:18px}.l-film .ctl button{white-space:nowrap}}
+@media(min-width:1101px){:root{--u:clamp(.6px,.1042vh,1.5px)}#index .find::after{top:0;bottom:0;margin:auto}.l-film .ctl,html[dir=ltr].l-film .ctl{width:360px;gap:18px}.l-film .ctl button{white-space:nowrap}}
 /* ---- after the review ---- */
 /* the mark is a brush stroke: a chalk body, a colour band over it, four different hands */
 .blz::before,.blz::after{content:"";position:absolute;inset:0;filter:none;background:var(--chalk);-webkit-mask:var(--sa) 0 0/100% 100% no-repeat;mask:var(--sa) 0 0/100% 100% no-repeat}.blz::after{background:var(--c);-webkit-mask-image:var(--sb);mask-image:var(--sb)}.blz svg{z-index:1}
@@ -128,3 +128,10 @@ html[dir=ltr] .blz::before,html[dir=ltr] .blz::after{transform:scaleX(-1)}
 .head #en{pointer-events:auto;min-height:44px;padding:0 2px;font:400 16px/1 var(--ui);color:var(--chalk,#F3EFE2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;white-space:nowrap}
 @media(max-width:400px){html[lang=ru] .head h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(min-width:1101px){#index .head #en{position:absolute;inset-inline-end:calc(100% - 340px);top:calc(96*var(--u) - 12px)}}
+
+/* places with no point on Google Maps: magenta, used nowhere else */
+.story+.story{margin-top:28px}.story .chk{font-size:15px;line-height:1.45}.story.reel .ref{color:#FF9CC8}
+#stills img[data-k=reel]{object-position:50% 0}
+@media(min-width:1101px) and (max-height:640px){html[lang] #index [data-g],html[lang] #index [data-g]:hover,html[lang] #index [data-g][aria-pressed=true]{min-height:29px!important}}
+@media(min-width:1101px) and (max-height:1000px){html[lang=ru] .l-film .ctl,html[lang=ru].l-film .ctl{bottom:calc(max(20px,32*var(--u)) + 86px)!important}}
+.here.fl::after{left:auto;right:1px}
