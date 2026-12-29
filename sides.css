@@ -137,3 +137,5 @@ html[dir=ltr] .blz::before,html[dir=ltr] .blz::after{transform:scaleX(-1)}
 .here.fl::after{left:auto;right:1px}
 
 #card .act>.pri,#card .act>.pri+a{white-space:normal;line-height:1.25;min-width:0}
+
+#card .noph{overflow:hidden}
