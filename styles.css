@@ -172,3 +172,7 @@ body .head{display:flex;align-items:baseline;justify-content:space-between;gap:1
 @media(max-width:1100px){.chips>.lvs.ex{display:contents!important}.chips .lvs.ex .lv{border:0;min-width:44px;text-shadow:none}.chips .lvs.ex .lv[aria-pressed=true]{background:none;color:inherit;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}}
 .then{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}.then button{display:block;width:100%;padding:0;background:#1d1c18;border:0;cursor:zoom-in}.then img{display:block;width:100%;height:auto}
 .fsrc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;list-style:none}.fsrc summary::-webkit-details-marker{display:none}.fsrc p{margin:0 0 8px}
+.act>[hidden]{display:none!important}#go a{pointer-events:auto;min-height:44px;display:flex;align-items:center;color:inherit;font-size:18px;text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}#go a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+@media(min-width:1101px){#go a{border-top:1px solid rgba(248,245,236,.28);font-size:19px;min-height:48px}.hastrip.hastrip #stage .ask{bottom:390px}}
+@media(min-width:761px) and (max-width:1100px){#go a{font-size:20px}.hastrip.hastrip #stage .ask{bottom:354px!important}}
+@media(max-width:760px){#go a{font-size:15px;line-height:1.25}.hastrip.hastrip #stage .ask{bottom:366px!important}}
