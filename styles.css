@@ -160,3 +160,11 @@ body .head{display:flex;align-items:baseline;justify-content:space-between;gap:1
 /* the button that opens "on the way", at the end of the search line */
 #onway{position:absolute;inset-inline-end:0;top:0;bottom:0;min-height:44px;padding:0 2px;font:400 15px/1 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;background:none;white-space:nowrap}.find:has(#q:not(:placeholder-shown)) #onway,.find:has(#hits:not([hidden])) #onway{display:none}
 @media(min-width:1101px){#onway{inset-inline-end:32px;min-height:0;font-size:16px}}@media(max-width:760px){.find::after{display:none}}
+/* the quick ways in, under the opening question */
+#go{position:absolute;display:flex;flex-direction:column;color:var(--ivory)}#go button{pointer-events:auto;min-height:44px;text-align:start;color:inherit;background:none;font-size:18px;text-shadow:0 1px 10px rgba(0,0,0,.6)}#go button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}#stage.gone #go{visibility:hidden}
+@media(min-width:1101px){#go{inset-inline-end:56px;bottom:122px;width:32vw}#go button{border-top:1px solid rgba(248,245,236,.28);font-size:19px;min-height:48px}.l-film #stage .ask{bottom:292px}}
+@media(max-width:1100px){#go{inset-inline-end:var(--pad);bottom:118px}.ask{bottom:264px!important}}
+@media(max-width:760px){#go{bottom:138px;inset-inline-end:12px;max-width:150px}#go button{font-size:15px;line-height:1.25}html .ask{bottom:276px!important}}
+.fam .un{color:var(--soft)}.week .ref a{color:inherit;display:inline-flex;min-height:44px;align-items:center}.pin.been b::after{content:"";position:absolute;inset-inline-start:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#F6F3EB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%232C6B40' stroke-width='2.4'%3E%3Cpath d='M4.500 9.500l3 3 6-7'/%3E%3C/svg%3E") center/contain}
+@media(min-width:1101px){html[dir] #index .find #q{padding-inline-end:126px;text-overflow:ellipsis}}#q::placeholder{text-overflow:ellipsis}@media(max-width:760px){html:not([lang=ru]) .ask{font-size:32px}}
+@media(max-width:1100px){#go{width:max-content}}@media(min-width:761px) and (max-width:1100px){#go{inset-inline-end:auto;inset-inline-start:var(--go,60%);bottom:104px}#go button{font-size:20px}}

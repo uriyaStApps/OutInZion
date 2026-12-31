@@ -10,3 +10,6 @@
 #way ol .bar{color:var(--c)}#way .all{min-height:52px;width:100%;border:1px solid rgba(243,239,226,.5);background:none;color:var(--ink);margin-top:14px;font-size:16px}#way .all:hover{background:var(--ink);color:#13150F}
 @media(min-width:761px) and (max-width:1100px){#way{width:380px;padding-inline:26px}}
 @media(max-width:760px){#way{top:auto;inset-inline:0;width:100%;height:58dvh;padding:20px 20px 60px;animation-name:up}#way h2{font-size:33px}#way:has(.opt:not([hidden])){height:88dvh}}
+#way .tabs{display:flex;gap:26px;margin:0 0 16px;padding-inline-end:48px}#way .tabs button{min-height:44px;background:none;padding:0;color:var(--soft);font-size:17px}#way .tabs [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}#way h2{margin-inline-end:0!important}
+#way .row .hr{min-width:44px;justify-content:center;font:300 22px/1 var(--disp)}#way .plan{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}#way .plan h3{font:300 27px/1.15 var(--disp);margin:0}#way .plan .sum{font:400 16px/1.5 var(--ui);color:var(--soft);margin:4px 0 0}#way .plan ol{margin-top:10px}
+#way ol .tale{display:block;font-size:15px;line-height:1.5;margin-top:7px;color:var(--ink)}#way ol .ref{font-style:normal}#way ol button:has(.tale){align-items:start;padding-block:16px}
