@@ -18,14 +18,14 @@ const GC={npa:'#2C6B40',site:'#A8691A',bible:'#F2C230',reel:'#D6247F',trail:'#BE
 const wide=()=>innerWidth>1100;
 /* a place with a story from the Hebrew Bible (o) or the New Testament (n) has its own pin and colour, and also stays in its first kind */
 const kg=p=>p.b?'bible':p.h?'reel':p.g,inK=(p,k)=>p.g===k||k==='bible'&&!!p.b||k==='reel'&&!!p.h,BT={he:['תנ״ך','הברית החדשה','הסיפור','על המקום','מקום נוצרי בימינו'],en:['Hebrew Bible','New Testament','The story','About the place','Christian site today'],ru:['Танах','Новый Завет','История','О месте','Христианское место сегодня'],ar:['التناخ','العهد الجديد','القصة','عن المكان','موقع مسيحي اليوم']}[L],era=p=>[...p.b].map(c=>BT[{o:0,n:1,m:4}[c]]).join(' · ');
-let P=[],BYID={},BORDER=[],map=null,proj=null,shown=new Map(),cache={},cur=null,det=null,F=new Set(),DF='',line=null,me=null,sat=true,raf=0,film=true;
+let P=[],BYID={},BORDER=[],map=null,proj=null,shown=new Map(),cache={},cur=null,det=null,F=new Set(),DF='',WAY=null,line=null,me=null,sat=true,raf=0,film=true;
 /* film: behind the country, plays only while it can be seen */
 const vid=$('#film'),mb=$('#motion'),play=()=>motion()&&film&&!D.hidden?(vid.preload='auto',vid.play().catch(()=>{})):vid.pause(),setM=()=>mb.textContent=motion()?T.motionOn:T.motionOff;setM();play();
 mb.onclick=()=>{H.dataset.motion=motion()?'off':'on';store.set('oizMotion',H.dataset.motion);setM();play()};D.addEventListener('visibilitychange',play);
 /* filters */
 const G=Object.keys(GC),LV=['easy','medium','hard'];
 /* a place with no photograph from the open sources lives in the search, not on the map */
-const onMap=p=>(!p.q||p.t||p.e)&&p.v!=='h',pass=p=>onMap(p)&&(!F.size||[...F].some(k=>inK(p,k)))&&(!DF||(p.km?p.f===DF:F.size&&p.g!=='trail'));
+const onMap=p=>(!p.q||p.t||p.e)&&p.v!=='h',pass=p=>onMap(p)&&(!WAY||WAY.has(p))&&(!F.size||[...F].some(k=>inK(p,k)))&&(!DF||(p.km?p.f===DF:F.size&&p.g!=='trail'));
 function chips(){const n=g=>P.filter(p=>inK(p,g)&&onMap(p)).length;const g=G.filter(k=>k!=='reel'||P.some(p=>p.h));$('#chips').style.setProperty('--n',g.length);$('#chips').innerHTML=g.map(k=>`<button type="button" data-g="${k}" aria-pressed="${F.has(k)}">${blz(k)}<span>${esc(GN[k])}</span><small>${n(k)}</small></button>`+(k==='trail'?`<div class="lvs" role="group" aria-label="${esc(GN.lv)}">${LV.map(k=>`<button type="button" class="lv" data-d="${k}" aria-pressed="${DF===k}">${esc(T[k])}</button>`).join('')}</div>`:'')).join('')}
 const mtype=()=>{const t=sat?(map&&map.getZoom()>=9?'hybrid':'satellite'):'terrain';map&&map.getMapTypeId()!==t&&map.setMapTypeId(t)};B.classList.toggle('sat',sat);$('#sat').setAttribute('aria-pressed',sat);
 /* the mark painted on Israeli trails: white, colour, white. The sign inside is the one on the pin */
@@ -47,7 +47,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{g,
 const unY=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/256)))*180/Math.PI;
 /* which places fit at this zoom: the important ones first, the rest open up as you come closer */
 const wx=p=>(p[1]+180)/360*256,wy=p=>{const s=Math.sin(p[0]*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256};
-function pickSet(z){const key=z.toFixed(1);if(cache[key])return cache[key];const s=2**z,gap=(z<9?(phone()?37:40):z<11?60:z<13?52:44)*(F.size===1&&F.has('reel')?.6:1),g={},out=[];
+function pickSet(z){const key=z.toFixed(1);if(cache[key])return cache[key];const s=2**z,gap=(z<9?(phone()?37:40):z<11?60:z<13?52:44)*(WAY?.62:F.size===1&&F.has('reel')?.6:1),g={},out=[];
  for(const p of P){if(!pass(p)||!F.size&&z<9&&p.e===2&&!p.t)continue;const x=p.x*s,y=p.y*s*.72,a=Math.floor(x/gap),b=Math.floor(y/gap);let hit=false;for(let i=-1;i<2&&!hit;i++)for(let j=-1;j<2&&!hit;j++)for(const q of g[(a+i)+','+(b+j)]||[])if(Math.hypot(q[0]-x,q[1]-y)<gap){hit=true;break}if(hit)continue;(g[a+','+b]=g[a+','+b]||[]).push([x,y]);out.push(p)}
  return cache[key]=out}
 let MX=0,MARK=[],hov=null;const mapEl=$('#map'),px=p=>{const q=proj.fromLatLngToContainerPixel(new google.maps.LatLng(p[0],p[1]));q&&(q.x+=MX);return q};
@@ -88,7 +88,7 @@ const KM=T.km,card=$('#card');let focusBack=null;
 function push(id){const u=new URL(location);u.searchParams.delete('lang');id?u.searchParams.set('place',id):u.searchParams.delete('place');return u}
 function go(id,close){if(cur&&cur.id===id){return}if(!cur)focusBack=D.activeElement;history.pushState({in:1},'',push(id));route(close)}
 function shut(){if(!cur)return;history.pushState({},'',push());route()}
-async function route(zoom){const id=new URLSearchParams(location.search).get('place'),p=BYID[id];rub();if(!p){const was=cur;cur=null;det=null;$('#chips').querySelectorAll('.here-now').forEach(b=>b.classList.remove('here-now'));card.hidden=true;card.innerHTML='';B.classList.remove('opened');room(false);D.title=TITLE;choose();if(was){const f=focusBack&&focusBack!==B&&focusBack.isConnected&&!focusBack.closest('#hits')?focusBack:$(`#chips [data-g=${kg(was)}]`);f&&f.focus({preventScroll:true});if(D.activeElement===B||!D.activeElement)$('#all').focus({preventScroll:true})}return}
+async function route(zoom){const id=new URLSearchParams(location.search).get('place'),p=BYID[id];rub();if(!p){const was=cur;cur=null;det=null;$('#chips').querySelectorAll('.here-now').forEach(b=>b.classList.remove('here-now'));card.hidden=true;card.innerHTML='';B.classList.toggle('opened',!!WAY);room(!!WAY);D.title=TITLE;choose();if(was){const f=focusBack&&focusBack!==B&&focusBack.isConnected&&!focusBack.closest('#hits')?focusBack:$(`#chips [data-g=${kg(was)}]`);f&&f.focus({preventScroll:true});if(D.activeElement===B||!D.activeElement)$('#all').focus({preventScroll:true})}return}
  cur=p;$('#chips').querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('here-now',b.dataset.g===kg(p)));B.classList.add('opened');D.title=plain(p.n)+' | Out In Zion';soon(p);if(map&&proj){room(true);if(zoom){map.setZoom(Math.max(map.getZoom(),13));map.setCenter(ll(p.p))}seePin(p,zoom);choose()}
  let d;try{d=await fetch(`data/p/${encodeURIComponent(p.id)}.json`).then(r=>r.ok?r.json():Promise.reject())}catch(e){d={}}if(cur!==p)return;det=d;render(p,d)}
 const kindOf=p=>{const k=T['k_'+p.k]||T.k_site;if(p.b)return blz('bible')+`<span>${esc(era(p))}</span>`;if(p.h)return blz('reel')+`<span>${esc(GN.reel)}${p.g==='trail'?'':' · '+esc(k)}</span>`;return blz(p.g)+`<span>${esc(GN[p.g])}${'trail cafe'.includes(p.g)||p.g==='site'&&p.k==='site'?'':' · '+esc(k)}</span>`};
@@ -152,12 +152,12 @@ const hide=()=>{hits.hidden=true;q.setAttribute('aria-expanded',false)};
 function take(i){const p=HL[i];if(!p)return;const inview=!q.value.trim();q.value='';hide();q.blur();go(p.id,!inview)}
 q.oninput=find;q.onfocus=find;q.onblur=()=>setTimeout(()=>{if(D.activeElement!==q)hide()},220);
 q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hits.hidden)find();hi=Math.max(0,Math.min(HL.length-1,hi+(e.key==='ArrowDown'?1:-1)));hits.querySelectorAll('li').forEach((l,i)=>l.setAttribute('aria-selected',i===hi));q.setAttribute('aria-activedescendant','h'+hi);$('#h'+hi)?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();take(Math.max(0,hi))}else if(e.key==='Escape'){e.stopPropagation();hide();q.blur()}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]'))shut()});addEventListener('popstate',()=>route());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]')){if(cur)shut();else if(WAY)OIZ.wayEnd?.()}});addEventListener('popstate',()=>route());
 /* controls */
 $('#zin').onclick=()=>map&&map.setZoom(Math.floor(map.getZoom()+1.001));$('#zout').onclick=()=>map&&map.setZoom(Math.max(map.getZoom()-1,6.500));
 $('#all').innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 6.200A6.400 6.400 0 1 1 2.600 9.800M3 2.300v4.200h4.200"/></svg>'+esc({he:'איפוס מפה',en:'Reset map',ru:'Сбросить карту',ar:'إعادة ضبط'}[L]);
 /* back to the opening view: no open place, no search, no filters, the whole country */
-$('#all').onclick=()=>{q.value='';q.dispatchEvent(new Event('input'));$('#hits').hidden=true;q.setAttribute('aria-expanded','false');F.clear();DF='';pick='';cache={};$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!sat)$('#sat').click();shut();stage('');fit();choose();$('#chips').scrollTo({left:0,top:0})};$('#sat').onclick=e=>{sat=!sat;e.currentTarget.setAttribute('aria-pressed',sat);B.classList.toggle('sat',sat);mtype()};
+$('#all').onclick=()=>{OIZ.wayEnd?.();q.value='';q.dispatchEvent(new Event('input'));$('#hits').hidden=true;q.setAttribute('aria-expanded','false');F.clear();DF='';pick='';cache={};$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!sat)$('#sat').click();shut();stage('');fit();choose();$('#chips').scrollTo({left:0,top:0})};$('#sat').onclick=e=>{sat=!sat;e.currentTarget.setAttribute('aria-pressed',sat);B.classList.toggle('sat',sat);mtype()};
 const say=m=>{const e=$('#msg');e.textContent=m;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,6000)};
 $('#me').onclick=()=>{if(!map||!navigator.geolocation)return say(T.noloc);navigator.geolocation.getCurrentPosition(r=>{const c={lat:r.coords.latitude,lng:r.coords.longitude};if(c.lat>33.500||c.lat<29.300||c.lng<34||c.lng>36)return say(T.farloc);me=me||new google.maps.Marker({map,title:T.near_me,icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:'#1F63B5',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});me.setPosition(c);map.setCenter(c);map.setZoom(12)},()=>say(T.noloc),{timeout:10000})};
 function licl(n){n=n||'';const m=/^CC (BY(?:-SA)?) (\d\.\d)(?: (\w+))?$/.exec(n),u=m?`https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3]?m[3]+'/':''}`:n==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':'';return u?`<a target="_blank" rel="noopener license" href="${u}"><bdi>${esc(n)}</bdi></a>`:`<bdi>${esc(n)}</bdi>`}
@@ -168,14 +168,19 @@ function noMap(){map=null;proj=null;vid.style.clipPath='none';$('#edge').style.d
 window.gm_authFailure=noMap;
 window.oizMap=()=>{lay(area(false));map=new google.maps.Map($('#map'),{center:{lat:31.4,lng:35},zoom:8,minZoom:6,isFractionalZoomEnabled:true,mapTypeId:'satellite',styles:[...STYLE,...LOW],disableDefaultUI:true,gestureHandling:'greedy',keyboardShortcuts:true,backgroundColor:'#10130d',restriction:{latLngBounds:{north:36.5,south:26.5,west:28,east:42}},clickableIcons:false});fit();
  const o=new google.maps.OverlayView();o.onAdd=()=>{};o.onRemove=()=>{};o.draw=()=>{if(!proj){proj=o.getProjection();ready()}};o.setMap(map);
- const ready=()=>google.maps.event.addListenerOnce(map,'idle',()=>{B.classList.add('live');route(!!new URLSearchParams(location.search).get('place'))});
+ const ready=()=>google.maps.event.addListenerOnce(map,'idle',()=>{B.classList.add('live');if(new URLSearchParams(location.search).get('to'))wayOpen();route(!!new URLSearchParams(location.search).get('place'))});
  map.addListener('tilesloaded',()=>{last='';setTimeout(()=>{last=''},400)});map.addListener('idle',()=>{last='';choose()});map.addListener('tilesloaded',()=>{last=''});let z=0,low=true;map.addListener('zoom_changed',()=>{mtype();const l=map.getZoom()<9;if(l!==low){low=l;map.setOptions({styles:l?[...STYLE,...LOW]:STYLE})}clearTimeout(z);z=setTimeout(choose,60)});
  map.addListener('dragstart',()=>atHome=false);mapEl.addEventListener('wheel',()=>atHome=false,{passive:true});
  map.addListener('click',e=>{const v=e.domEvent,c=v.changedTouches?v.changedTouches[0]:v,p=hit(c.clientX,c.clientY,phone()?32:28);p?go(p.id):cur&&shut()});
  map.addListener('mousemove',e=>hover(hit(e.domEvent.clientX,e.domEvent.clientY,28)));map.addListener('mouseout',()=>hover(null));tick()};
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map&&!cur&&atHome)fit()},180);last='';room(!!cur);BYID.givton&&(stK=null,stage(pick));map&&setTimeout(choose,100)});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map&&!cur&&!WAY&&atHome)fit()},180);last='';room(!!cur||!!WAY);BYID.givton&&(stK=null,stage(pick));map&&setTimeout(choose,100)});
 chips();const ce=$('#chips'),ends=()=>ce.classList.toggle('end',Math.abs(ce.scrollLeft)+ce.clientWidth>ce.scrollWidth-8);ce.onscroll=ends;addEventListener('resize',ends);ends();
 Promise.all(['data/places.json','data/border.json','data/status.json','data/notices.json'].map((u,i)=>fetch(u).then(r=>r.json()).catch(e=>{if(i<2)throw e;return{}}))).then(([a,b,st,nt])=>{/* checked against Google once a month: x closed for good, h may be closed, u not found */a.forEach(p=>{[p.v,p.vd]=st[p.id]||[];const n=nt.p&&nt.p[p.id];if(n){p.nt=n;if(n[0]==='h'&&p.v!=='x')p.v='h'}});P=a.filter(p=>p.v!=='x').sort((x,y)=>y.r-x.r);BORDER=b;P.forEach(p=>{p.x=wx(p.p);p.y=wy(p.p);p.s=norm(Object.values(p.n).filter(Boolean).join(' '));BYID[p.id]=p});chips();ends();stage('');
  if(!window.OIZ_CONFIG?.mapsKey)return noMap();const s=D.createElement('script');s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(OIZ_CONFIG.mapsKey)}&language=${L==='he'?'iw':L}&region=IL&v=weekly&loading=async&callback=oizMap`;s.onerror=noMap;D.head.append(s)}).catch(e=>{console.error(e);say(T.none)});
-window.OIZ={get map(){return map},get P(){return P},get shown(){return shown},go,hit};
+window.OIZ={get map(){return map},get P(){return P},get shown(){return shown},go,hit,kit:{esc,num,tx,plain,blz,kg,T,L,GN,X,ll,hav,phone,mid,rtl,motion,say,KM,onMap},
+ /* what is on the way: only these places on the map, the panel takes the strip of the card */
+ way(set){WAY=set;cache={};B.classList.toggle('opened',!!WAY||!!cur);if(!cur)room(!!WAY);if(proj)choose()}};
+/* loaded only when asked for */
+const wayOpen=()=>{if(OIZ.wayStart)return OIZ.wayStart();if(wayOpen.on)return;wayOpen.on=1;const c=D.createElement('link');c.rel='stylesheet';c.href='way.css?v=88';D.head.append(c);const s=D.createElement('script');s.src='way.js?v=88';s.onload=()=>OIZ.wayStart();s.onerror=()=>{wayOpen.on=0;s.remove();say(T.none)};D.head.append(s)};
+$('#onway').textContent={he:'מה בדרך?',en:'On the way',ru:'По пути',ar:'على الطريق'}[L];$('#onway').onclick=wayOpen;
 })();

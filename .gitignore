@@ -4,6 +4,8 @@
 !/.nojekyll
 !/index.html
 !/app.js
+!/way.js
+!/way.css
 !/gate.js
 !/gate.css
 !/vendor/

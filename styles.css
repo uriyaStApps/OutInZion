@@ -157,3 +157,6 @@ body .head{display:flex;align-items:baseline;justify-content:space-between;gap:1
 @media(min-width:1101px){.l-film #index{background:linear-gradient(to left,rgba(11,12,9,.93),rgba(11,12,9,.88) 74%,transparent)}html[dir=ltr].l-film #index{background:linear-gradient(to right,rgba(11,12,9,.93),rgba(11,12,9,.88) 74%,transparent)}}
 /* phone: five links take two lines */
 @media(max-width:480px){html[lang] body #index .bar,html[lang] body .bar{flex-wrap:wrap;height:auto;gap:0 14px;inset-inline:14px;bottom:26px;padding:0}html[lang] .bar>*{min-height:26px!important;white-space:nowrap}html[lang] .ctl{bottom:92px!important}html[lang] .ask{bottom:150px}}
+/* the button that opens "on the way", at the end of the search line */
+#onway{position:absolute;inset-inline-end:0;top:0;bottom:0;min-height:44px;padding:0 2px;font:400 15px/1 var(--ui);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;background:none;white-space:nowrap}.find:has(#q:not(:placeholder-shown)) #onway,.find:has(#hits:not([hidden])) #onway{display:none}
+@media(min-width:1101px){#onway{inset-inline-end:32px;min-height:0;font-size:16px}}@media(max-width:760px){.find::after{display:none}}
