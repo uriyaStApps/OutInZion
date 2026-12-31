@@ -155,3 +155,5 @@ body .head{display:flex;align-items:baseline;justify-content:space-between;gap:1
 .l-film #feat{bottom:56px}
 }
 @media(min-width:1101px){.l-film #index{background:linear-gradient(to left,rgba(11,12,9,.93),rgba(11,12,9,.88) 74%,transparent)}html[dir=ltr].l-film #index{background:linear-gradient(to right,rgba(11,12,9,.93),rgba(11,12,9,.88) 74%,transparent)}}
+/* phone, Russian: five long links do not fit one line */
+@media(max-width:480px){html[lang=ru] body #index .bar,html[lang=ru] body .bar{flex-wrap:wrap;height:auto;gap:0 14px;inset-inline:14px;bottom:26px;padding:0}html[lang=ru] .bar>*{min-height:26px!important;white-space:nowrap}html[lang=ru] .ctl{bottom:92px!important}html[lang=ru] .ask{bottom:150px}}
